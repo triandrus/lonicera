@@ -30,6 +30,7 @@ mkfs.erofs --quiet -x0 --zD=1 --force-uid=0 --force-gid=0 -zlzma,6 -Eall-fragmen
 
 TARGET_ARCHITECTURE="$(uname -m | sed 's/86_//; s/rch//')"
 install -Dpm0644 "${LIVE_ROOTFS}/usr/lib/systemd/boot/efi/systemd-boot${TARGET_ARCHITECTURE}.efi" "${EFI_PARTFS}/EFI/BOOT/BOOT$(tr '[:lower:]' '[:upper:]' <<< "${TARGET_ARCHITECTURE}").EFI"
+install -Dpm0644 -t "${EFI_PARTFS}/EFI/BOOT/" "${LIVE_ROOTFS}/usr/lib/efi/shim/"*/EFI/fedora/mm${TARGET_ARCHITECTURE}.efi
 install -Dpm0644 -t "${EFI_PARTFS}/EFI/systemd/" "${LIVE_ROOTFS}/usr/lib/systemd/boot/efi/systemd-boot"*.efi
 install -Dpm0644 -t "${EFI_PARTFS}/EFI/Linux/${DISTRO_UGLYNAME}/" "${LIVE_ROOTFS}/usr/lib/modules/"*/vmlinuz
 install -Dpm0644 -t "${EFI_PARTFS}/EFI/Linux/${DISTRO_UGLYNAME}/" "${LIVE_ROOTFS}/usr/lib/modules/"*/initramfs.img
